@@ -51,22 +51,22 @@ Dokument zusammen mit einem Datensatz hält, der es beschreibt. Slipcase Open
 ist das, was geschieht, wenn Sie darauf doppelklicken.
 
 Das Dokument darin öffnet sich in der Anwendung, die Sie für diesen Dateityp
-ohnehin benutzen — Ihrem PDF-Betrachter, Ihrer Tabellenkalkulation, Ihrem
+ohnehin benutzen: Ihrem PDF-Betrachter, Ihrer Tabellenkalkulation, Ihrem
 Texteditor. Bearbeiten Sie es dort und speichern Sie wie sonst auch, und die
 Änderung wird in den Container zurückgeschrieben. Es gibt keinen zusätzlichen
 Schritt zu merken und nichts zu exportieren und wieder einzulesen.
 
 **Es gibt kein Fenster zu erlernen.** Slipcase Open setzt ein Symbol neben die
 Uhr, solange es ein Dokument offen hält, und die Farbe dieses Symbols ist die
-ganze Oberfläche: sie beantwortet fortwährend eine einzige Frage, nämlich ob
+Oberfläche: sie beantwortet fortwährend eine einzige Frage, nämlich ob
 Ihre Arbeit dort ist, wo sie hingehört. Sein Menü nennt die Dateien, die es
 offen hält, und erklärt die Farbe, wenn es etwas zu erklären gibt.
 
 **Ihre Arbeit geht nicht verloren, wenn etwas schiefgeht.** Endet eine
 Anwendung oder der Rechner, während ein Dokument offen ist, liegt die Änderung
 weiterhin auf der Platte, und Slipcase Open schreibt sie beim nächsten Lauf in
-ihren Container zurück. Gefragt werden Sie nur in dem einen Fall, in dem Fragen
-redlich ist — wenn der Container sich ebenfalls geändert hat, sodass nur Sie sagen können,
+ihren Container zurück. Gefragt werden Sie nur, wenn der Container sich
+ebenfalls geändert hat, sodass nur Sie sagen können,
 welche Fassung gemeint war.
 
 **Es ist vorsichtig damit, was es öffnet.** Kam ein Container aus dem Internet,
@@ -101,7 +101,7 @@ nichts, was Sie hineinlegen, an diese Anwendung gebunden ist.
 name = "Slipcase Open"
 short-description = """
 Die Inhaltsdatei eines Slipcase-Containers in der Anwendung öffnen, die diesen
-Dateityp ohnehin schon öffnet — und beim Speichern wird Ihre Änderung in den
+Dateityp ohnehin schon öffnet, und beim Speichern wird Ihre Änderung in den
 Container zurückgeschrieben.
 """
 features = [
@@ -109,7 +109,7 @@ features = [
   "Bearbeiten und speichern wie sonst auch. Die Änderung wird in den Container zurückgeschrieben; nichts muss exportiert und wieder eingelesen werden.",
   "Kein Fenster zu erlernen: ein Symbol neben der Uhr beantwortet, ob Ihre Arbeit dort ist, wo sie hingehört, und sein Menü nennt die offen gehaltenen Dateien.",
   "Endet eine Anwendung oder der Rechner, während ein Dokument offen ist, liegt die Änderung weiter auf der Platte und geht beim nächsten Mal in ihren Container zurück.",
-  "Gefragt werden Sie nur, wenn der Container sich ebenfalls änderte — der eine Fall, in dem nur Sie antworten können.",
+  "Gefragt werden Sie nur, wenn der Container sich ebenfalls änderte: der eine Fall, in dem nur Sie antworten können.",
   "Kam ein Container aus dem Internet, trägt auch die entpackte Kopie diese Markierung, damit die öffnende Anwendung vorsichtig bleibt.",
   "Eine Inhaltsdatei, deren Inhalt ein Programm ist, während ihr Name ein Dokument verspricht, wird abgelehnt, bevor etwas auf die Platte gelangt, und Sie erfahren warum.",
   "Geöffnet werden überhaupt nur gewöhnliche Dokument- und Bildtypen.",
@@ -136,21 +136,20 @@ together with a record describing it. Slipcase Open is what happens when you
 double-click one.
 
 The document inside opens in whatever application you already use for that kind
-of file — your PDF reader, your spreadsheet, your text editor. Edit it there and
+of file: your PDF reader, your spreadsheet, your text editor. Edit it there and
 save as you normally would, and the edit is written back into the container.
 There is no separate step to remember and nothing to export and re-import.
 
 **There is no window to learn.** Slipcase Open puts an icon by the clock while
-it is holding a document open, and the icon's colour is the whole interface: it
+it is holding a document open, and the icon's color is the interface: it
 answers one question continuously, which is whether your work is where it
-should be. Its menu names the files it is holding and explains the colour when
+should be. Its menu names the files it is holding and explains the color when
 there is something to explain.
 
 **Your work is not lost if something goes wrong.** If an application or the
 machine stops while a document is open, the edit is still on disk, and Slipcase
 Open puts it back into its container the next time it runs. You are only asked
-about it in the one case where asking is the honest thing to do — when the
-container changed as well, so that only you can say which version was meant.
+about it when the container changed as well, so that only you can say which version was meant.
 
 **It is careful about what it opens.** A container that arrived from the
 internet keeps that marking when its document is extracted, so the application
