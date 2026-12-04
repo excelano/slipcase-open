@@ -27,8 +27,8 @@ a claim behind it. DESIGN §4's check is then a container and a shell:
 ## Not the Mac App Store, and why
 
 A sandboxed editor can open a content file extracted inside another
-application's container — `slipcase-desktop` measured that the handover
-survives — and the same measurement showed what does not: `Destination::in_place` creates a
+application's container (`slipcase-desktop` measured that the handover
+survives), and the same measurement showed what does not: `Destination::in_place` creates a
 sibling of the container and renames it over the original, and the grant a
 sandboxed process is given covers the file rather than its directory. The
 viewer paid for that with a platform-specific save path.
@@ -73,7 +73,7 @@ instance, one session, and `pgrep` shows the launcher gone after each.
 
 `LSUIElement` is what keeps that moment invisible: no Dock bounce and no menu
 bar for the fraction of a second the launcher lives. Launched with nothing to
-open — clicked in Applications — it puts up one alert saying what it is for,
+open (clicked in Applications), it puts up one alert saying what it is for,
 because there is no standing list on this platform for it to raise.
 
 `slipcase-open` sits in `Contents/MacOS` beside the launcher rather than
@@ -148,7 +148,7 @@ directory is for a person to remove once `sessions` shows nothing open.
 DESIGN §10 names configuration profiles for macOS and they are not built.
 macOS takes the file shape Linux has: a root-owned
 `/etc/slipcase/open.toml` for machine policy, and
-`$XDG_CONFIG_HOME/slipcase-open/policy.toml` — `~/.config` by default — for
+`$XDG_CONFIG_HOME/slipcase-open/policy.toml` (`~/.config` by default) for
 the person's own settings. Nothing installs either; an administrator writes
 the first by hand or through whatever their management tool uses to place a
 file, and `slipcase-open policy` prints both paths as this machine resolves

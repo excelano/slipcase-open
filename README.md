@@ -26,8 +26,8 @@ does not hold the file open at all. Quitting ends every session, writing back
 anything outstanding.
 
 A session that survives a crash is put back where its container has not moved,
-on the next launch, and nobody is asked about it. Only a genuine conflict — both
-the content file and the container changed since they last agreed — is a question,
+on the next launch, and nobody is asked about it. Only a genuine conflict (both
+the content file and the container changed since they last agreed) is a question,
 because that is the one case the tool cannot settle without knowing which side
 somebody meant to keep.
 
@@ -81,7 +81,7 @@ two questions and only the running program answers the first.
 
 The same file sets how much the tool says. `notify = "important"` is the
 default and keeps warnings, failures, questions, and the answer to anything you
-did, while dropping what happens on its own — the first write-back of a session
+did, while dropping what happens on its own: the first write-back of a session
 is announced and the rest are quiet. `notify = "everything"` restores the
 per-save notification. Nothing there can silence a question, and your desktop's
 own per-application notification settings remain the way to switch the tool off
@@ -90,7 +90,7 @@ outright.
 The allowlist is a guardrail against user error and social engineering in the
 convenient path, and not a security boundary. A container is a plain ZIP and any
 user can extract the content file with standard tools. The boundary is application
-control — AppLocker, WDAC, and their equivalents.
+control: AppLocker, WDAC, and their equivalents.
 
 ## Installing
 

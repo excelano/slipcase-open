@@ -37,7 +37,7 @@ against a real container.
 DESIGN §4 asks that whichever of the two products is not the default stays one
 click away rather than becoming unreachable. On Linux that mechanism is the Open
 With list, which is built from the applications registered against the media
-type — so this entry has to be in it.
+type, so this entry has to be in it.
 
 `NoDisplay=true` would hide it: an entry carrying it answers `false` to `g_app_info_should_show()`, which is the predicate
 GIO documents for whether an application belongs in a menu and which the app
@@ -55,7 +55,7 @@ it. A container types as the registered name and GIO unaliases when it looks
 for an application, so an entry naming only the provisional string still opens
 one. This entry needs a slipcase-common new enough to declare the registered
 name, which `install.sh` says when the machine has an older one. Two packages cannot
-ship one path — dpkg refuses the second install — so the type and the icon
+ship one path (dpkg refuses the second install), so the type and the icon
 belong to neither product and are declared once.
 
 That package's README carries the two measurements behind it: `sub-class-of
@@ -71,8 +71,8 @@ decision, taken once for both products because both make the same claim on the
 same extension.
 
 **The desktop entry names six types, not one.** `slipcase-common` declares a
-content file family per icon — `application/x.slipcase-pdf+zip` against `*.pdf.slpc`,
-and four more — so that a container named for its content file can be drawn with a
+content file family per icon (`application/x.slipcase-pdf+zip` against `*.pdf.slpc`,
+and four more) so that a container named for its content file can be drawn with a
 mark for it. Each is a `sub-class-of application/vnd.excelano.slipcase+zip`, and
 that inheritance carries the default application but not the *recommended* list,
 which is matched on the exact type. A family missing from `MimeType=` therefore
@@ -116,7 +116,7 @@ looking at every time. `/etc/slipcase/open.toml` must appear in `conffiles`, or
 dpkg will overwrite an administrator's policy on the next upgrade. And
 `usr/bin/slipcase-open` must be there at all: the asset list names it as
 `target/release/slipcase-open`, which cargo-deb rewrites to wherever the target
-directory really is — a machine with `[build] target-dir` set in a Cargo
+directory really is: a machine with `[build] target-dir` set in a Cargo
 configuration file has no environment variable saying where that went.
 
 The package carries no maintainer scripts. `shared-mime-info` and
