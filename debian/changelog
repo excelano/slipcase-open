@@ -1,3 +1,10 @@
+slipcase-open (0.3.1) unstable; urgency=low
+
+  * A verb that reaches an instance on its way out asks again instead of failing with a connection reset
+  * Store listing: the Microsoft Store's support info is the account's contact details
+
+ -- David M. Anderson <david.anderson@excelano.com>  Thu, 10 Dec 2026 09:08:18 -0600
+
 slipcase-open (0.3.0) unstable; urgency=low
 
   * slpc 0.7 and zip 9.1: fixes GHSA-m665-v7pm-7grj (critical) and four high/medium advisories in archive reading
