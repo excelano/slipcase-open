@@ -27,7 +27,7 @@
 
 use std::fmt;
 use std::io::{self, Read, Write};
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 
 /// The largest frame this will read. Requests are a verb and a path; anything
 /// approaching this is a mistake or an attempt.
@@ -240,6 +240,46 @@ pub fn ask(stream: &mut (impl Read + Write), request: &Request) -> Result<Respon
     Response::from_fields(&read_frame(stream)?)
 }
 
+/// Hand a request to the instance behind `door`, if there is one.
+///
+/// `Ok(None)` means nobody is listening, which is not a failure: it is the
+/// common case for the first invocation.
+///
+/// A connection that ends before any answer is asked again. The instance
+/// takes connections on a thread of their own, so it can take one just before
+/// its loop finds nothing to hold and exits (DESIGN §8), and that request is
+/// dropped unread. An instance that exits idle cannot have acted on it, so the
+/// next attempt reaches either a new instance or no door at all.
+///
+/// # Errors
+///
+/// Where the instance's answer cannot be had or understood.
+pub fn hand_over(door: &Path, request: &Request) -> Result<Option<Response>, Error> {
+    const ATTEMPTS: u64 = 4;
+    for attempt in 1..=ATTEMPTS {
+        let Ok(mut stream) = crate::endpoint::connect(door) else {
+            return Ok(None);
+        };
+        match ask(&mut stream, request) {
+            Err(Error::Io(e)) if hung_up(&e) && attempt < ATTEMPTS => {
+                std::thread::sleep(std::time::Duration::from_millis(25 * attempt));
+            }
+            answered => return answered.map(Some),
+        }
+    }
+    unreachable!("the last attempt returns")
+}
+
+fn hung_up(e: &io::Error) -> bool {
+    matches!(
+        e.kind(),
+        io::ErrorKind::ConnectionReset
+            | io::ErrorKind::ConnectionAborted
+            | io::ErrorKind::BrokenPipe
+            | io::ErrorKind::UnexpectedEof
+    )
+}
+
 /// Read one request.
 ///
 /// # Errors
@@ -440,5 +480,45 @@ mod tests {
         );
         // And the request really went out.
         assert_eq!(take(&mut Cursor::new(pair.to_them)).unwrap(), Request::Ping);
+    }
+
+    #[cfg(unix)]
+    fn an_instance_that_hangs_up(
+        door: &std::path::Path,
+        then_answers: bool,
+    ) -> std::thread::JoinHandle<()> {
+        let listener = crate::endpoint::bind(door).unwrap();
+        std::thread::spawn(move || {
+            let mut incoming = listener.incoming();
+            drop(incoming.next().unwrap().unwrap());
+            if then_answers {
+                let mut stream = incoming.next().unwrap().unwrap();
+                take(&mut stream).unwrap();
+                answer(&mut stream, &Response::Ok(vec!["fine".into()])).unwrap();
+            }
+        })
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn an_instance_that_hangs_up_on_its_way_out_is_nobody_listening() {
+        let dir = tempfile::tempdir().unwrap();
+        let door = dir.path().join("door");
+        let instance = an_instance_that_hangs_up(&door, false);
+        assert_eq!(super::hand_over(&door, &Request::List).unwrap(), None);
+        instance.join().unwrap();
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn a_hang_up_is_asked_again_of_whoever_holds_the_door_next() {
+        let dir = tempfile::tempdir().unwrap();
+        let door = dir.path().join("door");
+        let instance = an_instance_that_hangs_up(&door, true);
+        assert_eq!(
+            super::hand_over(&door, &Request::List).unwrap(),
+            Some(Response::Ok(vec!["fine".into()]))
+        );
+        instance.join().unwrap();
     }
 }

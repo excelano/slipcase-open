@@ -215,10 +215,7 @@ fn main() -> ExitCode {
     }
 }
 
-/// Hand a request to the instance, if there is one.
-///
-/// `Ok(None)` means nobody is listening, which is not a failure: it is the
-/// common case for the first invocation.
+/// [`ipc::hand_over`], from the process the shell activated.
 fn hand_over(door: &Path, request: &Request) -> Result<Option<Response>, ipc::Error> {
     // Before the request goes anywhere. This process is the one the shell just
     // activated, so it is the one holding the right to put a window in front,
@@ -226,10 +223,7 @@ fn hand_over(door: &Path, request: &Request) -> Result<Option<Response>, ipc::Er
     // what that costs when it is left here.
     #[cfg(windows)]
     slipcase_open::platform::hand_the_foreground_on();
-    match endpoint::connect(door) {
-        Err(_) => Ok(None),
-        Ok(mut stream) => ipc::ask(&mut stream, request).map(Some),
-    }
+    ipc::hand_over(door, request)
 }
 
 fn say(response: &Response) -> Fallible {
